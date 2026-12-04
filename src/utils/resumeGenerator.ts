@@ -1,9 +1,9 @@
 import { PortfolioData } from '../data/portfolioData';
 
 /**
- * Generates a clean, valid PDF 1.4 binary document client-side from the current
- * PortfolioData state so the "Download Resume" action works immediately even
- * after live edits, with zero external network dependencies.
+ * Generates a clean, valid PDF 1.4 binary document client-side from the
+ * PortfolioData state so the "Download Resume" action works immediately with
+ * zero external network dependencies.
  */
 
 function sanitizePdfText(text: string): string {
@@ -67,7 +67,7 @@ export function generateResumePdfBlob(data: PortfolioData): Blob {
 
   const contactParts = [
     data.profile.location,
-    data.contact.email || 'Email: Configure in Portfolio',
+    data.contact.email,
     data.contact.linkedinUrl ? `LinkedIn: ${data.contact.linkedinUrl}` : '',
     data.contact.githubUrl ? `GitHub: ${data.contact.githubUrl}` : '',
   ].filter(Boolean);
@@ -143,10 +143,11 @@ export function generateResumePdfBlob(data: PortfolioData): Blob {
     lines.push({ text: '', font: 'F1', size: 3, spaceAfter: 4 });
   }
 
-  // Projects
-  if (data.projects.length > 0) {
+  // Projects (only include completed/published projects on resume)
+  const publishedProjects = data.projects.filter((proj) => proj.status !== 'coming-soon');
+  if (publishedProjects.length > 0) {
     lines.push({ text: 'SELECTED PROJECTS', font: 'F2', size: 11, spaceAfter: 5 });
-    for (const proj of data.projects) {
+    for (const proj of publishedProjects) {
       lines.push({
         text: `${proj.title} (${proj.year}) - ${proj.stack.join(', ')}`,
         font: 'F2',

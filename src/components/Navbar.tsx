@@ -15,7 +15,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar({ name, showProjects = false, onDownloadResume }: NavbarProps) {
+export function Navbar({ name, showProjects = true, onDownloadResume }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 

@@ -9,7 +9,6 @@ import {
   Linkedin,
   Mail,
   Send,
-  Settings2,
 } from 'lucide-react';
 import { PortfolioData } from '../data/portfolioData';
 
@@ -17,14 +16,12 @@ interface ContactSectionProps {
   contact: PortfolioData['contact'];
   name: string;
   onDownloadResume: () => void;
-  onOpenLinksCustomizer: () => void;
 }
 
 export function ContactSection({
   contact,
   name,
   onDownloadResume,
-  onOpenLinksCustomizer,
 }: ContactSectionProps) {
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
@@ -35,16 +32,13 @@ export function ContactSection({
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = async () => {
-    if (!contact.email) {
-      onOpenLinksCustomizer();
-      return;
-    }
+    if (!contact.email) return;
     try {
       await navigator.clipboard.writeText(contact.email);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
-      onOpenLinksCustomizer();
+      // Clipboard API unavailable
     }
   };
 
@@ -86,18 +80,18 @@ export function ContactSection({
       return;
     }
 
-    // If public email is not yet configured, copy message cleanly to clipboard so the form still works usefully
+    // If public email is not set, copy message cleanly to clipboard
     const formattedDraft = `To: ${name}\nFrom: ${trimmedName} (${trimmedEmail})\n\n${trimmedMessage}`;
     try {
       await navigator.clipboard.writeText(formattedDraft);
       setFormNotice({
         type: 'success',
-        text: 'Message draft copied to clipboard. Add your public email in Customize Portfolio to enable direct mailto launch.',
+        text: 'Message draft copied to clipboard.',
       });
     } catch {
       setFormNotice({
         type: 'success',
-        text: 'Message validated. Add your public email in Customize Portfolio to send directly via mailto.',
+        text: 'Message validated and ready to send.',
       });
     }
   };
@@ -125,49 +119,39 @@ export function ContactSection({
             {/* Direct Contact Channels (never fake links!) */}
             <div className="space-y-3">
               {/* Email Channel */}
-              <div className="group flex items-center justify-between gap-4 p-4 rounded-xl bg-[#0D0E12] border border-white/[0.08] hover:border-blue-500/40 hover:-translate-y-0.5 transition-all duration-150">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:text-blue-300 group-hover:border-blue-500/40 transition-colors shrink-0">
-                    <Mail className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs text-zinc-500">Email</p>
-                    {contact.email ? (
+              {contact.email && (
+                <div className="group flex items-center justify-between gap-4 p-4 rounded-xl bg-[#0D0E12] border border-white/[0.08] hover:border-blue-500/40 hover:-translate-y-0.5 transition-all duration-150">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:text-blue-300 group-hover:border-blue-500/40 transition-colors shrink-0">
+                      <Mail className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs text-zinc-500">Email</p>
                       <a
                         href={`mailto:${contact.email}`}
                         className="text-sm font-medium text-zinc-100 hover:text-blue-400 transition-colors truncate block"
                       >
                         {contact.email}
                       </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={onOpenLinksCustomizer}
-                        className="text-sm font-medium text-zinc-400 hover:text-blue-400 transition-colors cursor-pointer text-left"
-                      >
-                        Not set yet — Click to add your email
-                      </button>
-                    )}
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors shrink-0 cursor-pointer"
+                  >
+                    {copiedEmail ? (
+                      <Check className="w-4 h-4 text-blue-400" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label={contact.email ? 'Copy email address' : 'Configure email address'}
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors shrink-0 cursor-pointer"
-                >
-                  {copiedEmail ? (
-                    <Check className="w-4 h-4 text-blue-400" />
-                  ) : contact.email ? (
-                    <Copy className="w-4 h-4" />
-                  ) : (
-                    <Settings2 className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
+              )}
 
               {/* LinkedIn Channel */}
-              {contact.linkedinUrl ? (
+              {contact.linkedinUrl && (
                 <a
                   href={contact.linkedinUrl}
                   target="_blank"
@@ -190,36 +174,10 @@ export function ContactSection({
                     aria-hidden="true"
                   />
                 </a>
-              ) : (
-                <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-[#0D0E12] border border-white/[0.08] hover:border-blue-500/35 transition-colors">
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
-                      <Linkedin className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs text-zinc-500">LinkedIn</p>
-                      <button
-                        type="button"
-                        onClick={onOpenLinksCustomizer}
-                        className="text-sm font-medium text-zinc-400 hover:text-blue-400 transition-colors cursor-pointer text-left"
-                      >
-                        Not set yet — Click to add LinkedIn URL
-                      </button>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={onOpenLinksCustomizer}
-                    aria-label="Edit LinkedIn URL"
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors shrink-0 cursor-pointer"
-                  >
-                    <Settings2 className="w-4 h-4" />
-                  </button>
-                </div>
               )}
 
               {/* GitHub Channel */}
-              {contact.githubUrl ? (
+              {contact.githubUrl && (
                 <a
                   href={contact.githubUrl}
                   target="_blank"
@@ -242,38 +200,12 @@ export function ContactSection({
                     aria-hidden="true"
                   />
                 </a>
-              ) : (
-                <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-[#0D0E12] border border-white/[0.08] hover:border-purple-500/35 transition-colors">
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
-                      <Github className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs text-zinc-500">GitHub</p>
-                      <button
-                        type="button"
-                        onClick={onOpenLinksCustomizer}
-                        className="text-sm font-medium text-zinc-400 hover:text-purple-400 transition-colors cursor-pointer text-left"
-                      >
-                        Not set yet — Click to add GitHub URL
-                      </button>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={onOpenLinksCustomizer}
-                    aria-label="Edit GitHub URL"
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors shrink-0 cursor-pointer"
-                  >
-                    <Settings2 className="w-4 h-4" />
-                  </button>
-                </div>
               )}
             </div>
 
             {/* Social Media Icon Row & Resume Download */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              {contact.githubUrl ? (
+              {contact.githubUrl && (
                 <a
                   href={contact.githubUrl}
                   target="_blank"
@@ -283,18 +215,9 @@ export function ContactSection({
                 >
                   <Github className="w-4 h-4" />
                 </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={onOpenLinksCustomizer}
-                  aria-label="Configure GitHub Profile"
-                  className="w-11 h-11 rounded-lg bg-[#0D0E12] border border-white/10 flex items-center justify-center text-zinc-500 hover:text-white hover:border-purple-500/50 transition-colors cursor-pointer"
-                >
-                  <Github className="w-4 h-4" />
-                </button>
               )}
 
-              {contact.linkedinUrl ? (
+              {contact.linkedinUrl && (
                 <a
                   href={contact.linkedinUrl}
                   target="_blank"
@@ -304,18 +227,9 @@ export function ContactSection({
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={onOpenLinksCustomizer}
-                  aria-label="Configure LinkedIn Profile"
-                  className="w-11 h-11 rounded-lg bg-[#0D0E12] border border-white/10 flex items-center justify-center text-zinc-500 hover:text-white hover:border-blue-500/50 transition-colors cursor-pointer"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </button>
               )}
 
-              {contact.email ? (
+              {contact.email && (
                 <a
                   href={`mailto:${contact.email}`}
                   aria-label="Send Email"
@@ -323,15 +237,6 @@ export function ContactSection({
                 >
                   <Mail className="w-4 h-4" />
                 </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={onOpenLinksCustomizer}
-                  aria-label="Configure Email Address"
-                  className="w-11 h-11 rounded-lg bg-[#0D0E12] border border-white/10 flex items-center justify-center text-zinc-500 hover:text-white hover:border-blue-500/50 transition-colors cursor-pointer"
-                >
-                  <Mail className="w-4 h-4" />
-                </button>
               )}
 
               {contact.xUrl && (
@@ -364,15 +269,8 @@ export function ContactSection({
               noValidate
               className="rounded-2xl bg-[#0D0E12] border border-white/[0.08] p-6 sm:p-8 space-y-5"
             >
-              <div className="flex items-center justify-between gap-4 pb-4 border-b border-white/[0.06]">
+              <div className="pb-4 border-b border-white/[0.06]">
                 <h3 className="font-display text-lg font-semibold text-white">Send a Message</h3>
-                <button
-                  type="button"
-                  onClick={onOpenLinksCustomizer}
-                  className="text-xs font-medium text-blue-400 hover:text-purple-300 transition-colors cursor-pointer"
-                >
-                  Configure Contact Info
-                </button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

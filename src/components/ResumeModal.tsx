@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Download, SlidersHorizontal, X } from 'lucide-react';
+import { Download, X } from 'lucide-react';
 import { PortfolioData } from '../data/portfolioData';
 
 interface ResumeModalProps {
@@ -7,7 +7,6 @@ interface ResumeModalProps {
   isOpen: boolean;
   onClose: () => void;
   onDownloadPdf: () => void;
-  onEditPortfolio: () => void;
 }
 
 export function ResumeModal({
@@ -15,7 +14,6 @@ export function ResumeModal({
   isOpen,
   onClose,
   onDownloadPdf,
-  onEditPortfolio,
 }: ResumeModalProps) {
   useEffect(() => {
     if (!isOpen) return;
@@ -52,18 +50,6 @@ export function ResumeModal({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onEditPortfolio();
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-300 rounded-lg border border-white/10 hover:text-white hover:border-white/25 transition-colors cursor-pointer"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Edit Details</span>
-            </button>
-
             <button
               type="button"
               onClick={onDownloadPdf}
@@ -178,23 +164,25 @@ export function ResumeModal({
             </div>
 
             {/* Projects */}
-            {data.projects.length > 0 && (
+            {data.projects.filter((proj) => proj.status !== 'coming-soon').length > 0 && (
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">
                   Projects
                 </h4>
                 <div className="space-y-2.5">
-                  {data.projects.map((proj) => (
-                    <div key={proj.id}>
-                      <div className="flex flex-wrap justify-between gap-2 text-sm font-semibold text-zinc-900">
-                        <span>{proj.title}</span>
-                        <span className="text-xs font-medium text-zinc-500">
-                          {proj.stack.join(' · ')}
-                        </span>
+                  {data.projects
+                    .filter((proj) => proj.status !== 'coming-soon')
+                    .map((proj) => (
+                      <div key={proj.id}>
+                        <div className="flex flex-wrap justify-between gap-2 text-sm font-semibold text-zinc-900">
+                          <span>{proj.title}</span>
+                          <span className="text-xs font-medium text-zinc-500">
+                            {proj.stack.join(' · ')}
+                          </span>
+                        </div>
+                        <p className="text-xs text-zinc-700 mt-0.5">{proj.summary}</p>
                       </div>
-                      <p className="text-xs text-zinc-700 mt-0.5">{proj.summary}</p>
-                    </div>
-                  ))}
+                    ))}
                 </div>
               </div>
             )}

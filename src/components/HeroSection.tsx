@@ -1,20 +1,18 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDownRight, FileText, SlidersHorizontal, Cpu } from 'lucide-react';
+import { ArrowDownRight, FileText, Cpu } from 'lucide-react';
 import { PortfolioData } from '../data/portfolioData';
 
 interface HeroSectionProps {
   profile: PortfolioData['profile'];
   hasProjects?: boolean;
   onOpenResumePreview: () => void;
-  onOpenCustomize: () => void;
 }
 
 export function HeroSection({
   profile,
   hasProjects = false,
   onOpenResumePreview,
-  onOpenCustomize,
 }: HeroSectionProps) {
   const [imageError, setImageError] = useState(false);
 
@@ -69,15 +67,6 @@ export function HeroSection({
               >
                 <FileText className="w-4 h-4 text-blue-400" aria-hidden="true" />
                 <span>Preview Resume</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenCustomize}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 text-sm font-medium text-zinc-400 rounded-lg hover:text-white hover:bg-white/[0.05] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
-              >
-                <SlidersHorizontal className="w-4 h-4 text-purple-400" aria-hidden="true" />
-                <span>Customize Portfolio</span>
               </button>
             </div>
           </motion.div>

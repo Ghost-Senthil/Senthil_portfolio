@@ -1,4 +1,4 @@
-import { Download, Github, Linkedin, Mail, SlidersHorizontal } from 'lucide-react';
+import { Download, Github, Linkedin, Mail } from 'lucide-react';
 import { PortfolioData } from '../data/portfolioData';
 
 interface FooterProps {
@@ -6,7 +6,6 @@ interface FooterProps {
   contact: PortfolioData['contact'];
   showProjects?: boolean;
   onDownloadResume: () => void;
-  onOpenCustomize: () => void;
 }
 
 export function Footer({
@@ -14,7 +13,6 @@ export function Footer({
   contact,
   showProjects = false,
   onDownloadResume,
-  onOpenCustomize,
 }: FooterProps) {
   const year = new Date().getFullYear();
 
@@ -81,15 +79,6 @@ export function Footer({
                 <Mail className="w-4 h-4" />
               </a>
             )}
-
-            <button
-              type="button"
-              onClick={onOpenCustomize}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-300 rounded-lg border border-white/10 hover:text-white hover:border-white/25 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Edit Content</span>
-            </button>
 
             <button
               type="button"

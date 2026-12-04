@@ -13,6 +13,8 @@ export interface ProjectItem {
   year: string;
   category: 'ai-ml' | 'web';
   categoryLabel: string;
+  /** Set to 'coming-soon' for placeholder cards; omit or set to 'completed' for published projects */
+  status?: 'coming-soon' | 'completed';
   summary: string;
   problem: string;
   approach: string;
@@ -74,7 +76,7 @@ export interface PortfolioData {
   contact: {
     heading: string;
     subheading: string;
-    /** Set your real email address here or via the Customize Portfolio drawer */
+    /** Set your real email address here */
     email: string;
     /** Set your real LinkedIn profile URL (e.g. https://www.linkedin.com/in/your-handle) */
     linkedinUrl: string;
@@ -169,7 +171,75 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       tools: [],
     },
   ],
-  projects: [],
+  /**
+   * Projects List
+   * -------------
+   * To publish a real project:
+   * 1. Replace one of the 'coming-soon' entries below (or add a new object to this array).
+   * 2. Remove `status: 'coming-soon'` (or set `status: 'completed'`).
+   * 3. Fill in `title`, `year`, `category`, `categoryLabel`, `summary`, `problem`, `approach`,
+   *    `outcome`, `stack`, `image`, `repoUrl`, and `demoUrl`.
+   * Completed projects automatically show full Case Study details and appear in the PDF resume.
+   */
+  projects: [
+    {
+      id: 'coming-soon-1',
+      title: 'AI & Machine Learning Project',
+      year: '01',
+      category: 'ai-ml',
+      categoryLabel: 'AI / Machine Learning',
+      status: 'coming-soon',
+      summary:
+        'Currently building foundational machine learning workflows in Python. Full problem statement, implementation, and results will be published soon.',
+      problem: '',
+      approach: '',
+      outcome: '',
+      stack: ['Python', 'Machine Learning', 'AI'],
+      image: '',
+      imageAlt: 'AI & Machine Learning Project Coming Soon',
+      codeSnippet: '',
+      repoUrl: '',
+      demoUrl: '',
+    },
+    {
+      id: 'coming-soon-2',
+      title: 'Python Data & Automation Tool',
+      year: '02',
+      category: 'ai-ml',
+      categoryLabel: 'Python & Data',
+      status: 'coming-soon',
+      summary:
+        'Upcoming Python project focused on clean data handling, structured analysis, and practical automation workflows.',
+      problem: '',
+      approach: '',
+      outcome: '',
+      stack: ['Python', 'Data Analysis', 'Automation'],
+      image: '',
+      imageAlt: 'Python Data & Automation Tool Coming Soon',
+      codeSnippet: '',
+      repoUrl: '',
+      demoUrl: '',
+    },
+    {
+      id: 'coming-soon-3',
+      title: 'Web & AI Interface Project',
+      year: '03',
+      category: 'web',
+      categoryLabel: 'Web Engineering',
+      status: 'coming-soon',
+      summary:
+        'Planned web application pairing responsive front-end design with intelligent AI/ML capabilities.',
+      problem: '',
+      approach: '',
+      outcome: '',
+      stack: ['Web', 'Python', 'UI Design'],
+      image: '',
+      imageAlt: 'Web & AI Interface Project Coming Soon',
+      codeSnippet: '',
+      repoUrl: '',
+      demoUrl: '',
+    },
+  ],
   education: [
     {
       id: 'bsc-it',
